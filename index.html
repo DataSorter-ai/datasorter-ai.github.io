@@ -38,8 +38,8 @@ footer{margin:64px 0 0;padding:28px 0 40px;border-top:1px solid var(--line);colo
 <img src="logo.png" alt="DataSorter.AI">
 <h1>DataSorter<span>.AI</span></h1>
 <p class="tag">Ukliď. Uspořádej. Užívej!</p>
-<a class="btn" href="https://github.com/DataSorter-ai/DataSorter.AI/releases/latest">Stáhnout pro Windows</a>
-<div class="sub">Zdarma · Windows 10 / 11 (x64 i ARM) · automatické aktualizace</div>
+<a class="btn" id="dl" href="https://github.com/DataSorter-ai/DataSorter.AI/releases/latest">Stáhnout</a>
+<div class="sub"><span id="ver"></span>Zdarma · Windows 10 / 11 (x64 i ARM) · automatické aktualizace</div>
 </header>
 
 <h2>Co umí</h2>
@@ -71,5 +71,15 @@ footer{margin:64px 0 0;padding:28px 0 40px;border-top:1px solid var(--line);colo
 <a href="https://github.com/DataSorter-ai/DataSorter.AI/releases">Všechny verze</a>
 </footer>
 </div>
+<script>
+fetch("https://api.github.com/repos/DataSorter-ai/DataSorter.AI/releases/latest")
+.then(function(r){return r.json();})
+.then(function(j){
+  var a=(j.assets||[]).filter(function(x){return /Setup.*\.exe$/i.test(x.name);})[0];
+  if(a){document.getElementById("dl").href=a.browser_download_url;}
+  var v=(j.tag_name||"").replace(/^v\.?/,"");
+  if(v){document.getElementById("ver").textContent="Verze "+v+" · ";}
+}).catch(function(){});
+</script>
 </body>
 </html>
